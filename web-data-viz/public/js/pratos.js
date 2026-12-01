@@ -40,8 +40,12 @@ fetch("/pratos/listar")
                             resposta2.json().then(function (ingredientes) {
                                 let html = ``
                                 for (let i = 0; i < pratos.length; i++) {
+                                    let foto = ""
+                                    if(pratos[i].foto != null){
+                                        foto = `<img src="assets/imgs/imgsPratos/${pratos[i].foto}" alt="${pratos[i].nome}">`
+                                    }
                                     html += `<article class="prato">
-                                                <div class="prato-foto"></div>
+                                                <div class="prato-foto">${foto}</div>
                                                 <div class="prato-info">
                                                     <div class="prato-topo">
                                                         <span class="chip">${pratos[i].categoria}</span>
