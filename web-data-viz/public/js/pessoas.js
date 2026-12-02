@@ -6,10 +6,14 @@ fetch("/pessoas/listar")
             resposta.json().then(function (pessoas){
                 let html = ``
                 for (let i = 0; i < pessoas.length; i++) {
-                    let inicial = pessoas[i].apelido[0]
+                    let avatar = pessoas[i].apelido[0]
+                    if (pessoas[i].foto != null) {
+                        avatar = `<img src="assets/imgs/imgsFamilia/${pessoas[i].foto}" alt="${pessoas[i].apelido}">`
+                    }
+
                     html += `
                     <article class="pessoa">
-                        <span class="pessoa-inicial">${inicial}</span>
+                        <span class="pessoa-inicial">${avatar}</span>
                         <div>
                             <h3>${pessoas[i].apelido}</h3>
                             <p class="pessoa-relacao">${pessoas[i].relacao}</p>

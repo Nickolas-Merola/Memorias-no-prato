@@ -1,27 +1,41 @@
 .pessoa {
-    display: flex; 
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 18px;
+    text-align: center;
+    gap: 16px;
     background-color: var(--creme-claro);
     border: 1px solid var(--bege);
     border-radius: 10px;
-    padding: 20px 22px;
+    padding: 28px 22px;
 }
 
 .pessoa-inicial {
-    flex-shrink: 0; /* não deixa o círculo amassar quando o texto é grande */
-    width: 56px;
-    height: 56px;
+    flex-shrink: 0; 
+    width: 140px;
+    height: 140px;
     border-radius: 50%;
-    display: flex; 
+    overflow: hidden; 
+    display: flex;
     align-items: center;
     justify-content: center;
     background-color: var(--vinho-escuro);
-    border: 2px solid var(--caramelo);
+    border: 3px solid var(--caramelo);
     color: var(--creme);
     font-family: Lora, serif;
-    font-size: 24px;
+    font-size: 56px;
     font-weight: 700;
+}
+
+.pessoa-inicial img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* preenche o círculo sem distorcer a foto */
+    display: block;
+}
+
+.pessoa h3 {
+    margin: 0;
 }
 
 .pessoa-relacao {
