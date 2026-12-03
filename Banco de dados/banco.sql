@@ -219,7 +219,11 @@ INSERT INTO ingrediente (nome, tipo) VALUES
 ('Morango', 'Hortifruti'), -- 103
 ('Banana', 'Hortifruti'), -- 104
 ('Cream cheese', 'Laticínio'), -- 105
-('Pão de hambúrguer', 'Padaria'); -- 106
+('Pão de hambúrguer', 'Padaria'), -- 106
+('Bacalhau', 'Peixe e fruto do mar'), -- 107
+('Arroz arbóreo', 'Grão'), -- 108
+('Vinho branco', 'Mercearia'), -- 109
+('Caldo de legumes', 'Mercearia'); -- 110
 
 -- (nome, categoria, origem, pessoa, dificuldade, tempo, SUA NOTA)
 INSERT INTO prato (nome, fkCategoria, fkOrigem, fkPessoa, dificuldade, tempoPreparo, notaPessoal) VALUES
@@ -272,7 +276,9 @@ INSERT INTO prato (nome, fkCategoria, fkOrigem, fkPessoa, dificuldade, tempoPrep
 ('Pipoca doce', 4, 1, 6, 1, 15, 3), -- 47 | Doces | Brasil | Namorada
 ('Fondue de chocolate', 4, 16, 6, 1, 20, 3), -- 48 | Doces | Suíça | Namorada
 ('Hot roll', 10, 12, 6, 3, 60, 4), -- 49 | Peixes e frutos do mar | Japão | Namorada
-('Hambúrguer', 5, 9, 6, 2, 30, 5); -- 50 | Lanches | Estados Unidos | Namorada
+('Hambúrguer', 5, 9, 6, 2, 30, 5), -- 50 | Lanches | Estados Unidos | Namorada
+('Risoto de parmesão', 2, 4, NULL, 4, 40, 5), -- 51 | Prato do dia | Itália | sem pessoa (Pobre Juan)
+('Bacalhoada', 10, 5, 4, 3, 90, 5); -- 52 | Peixes e frutos do mar | Portugal | Tia
 
 -- (prato, ingrediente)
 INSERT INTO prato_ingrediente (fkPrato, fkIngrediente) VALUES
@@ -375,7 +381,11 @@ INSERT INTO prato_ingrediente (fkPrato, fkIngrediente) VALUES
 -- 49 Hot roll: Arroz japonês, Salmão, Alga nori, Cream cheese, Farinha de rosca, Vinagre de arroz, Shoyu, Óleo
 (49, 64), (49, 60), (49, 90), (49, 105), (49, 68), (49, 17), (49, 78), (49, 18),
 -- 50 Hambúrguer: Pão de hambúrguer, Carne moída, Queijo cheddar, Bacon, Alface, Tomate, Cebola, Maionese, Sal
-(50, 106), (50, 48), (50, 47), (50, 55), (50, 36), (50, 24), (50, 22), (50, 77), (50, 1);
+(50, 106), (50, 48), (50, 47), (50, 55), (50, 36), (50, 24), (50, 22), (50, 77), (50, 1),
+-- 51 Risoto de parmesão: Arroz arbóreo, Vinho branco, Caldo de legumes, Cebola, Manteiga, Queijo parmesão, Azeite, Sal
+(51, 108), (51, 109), (51, 110), (51, 22), (51, 41), (51, 44), (51, 19), (51, 1),
+-- 52 Bacalhoada: Bacalhau, Batata, Cebola, Alho, Azeite, Azeitona, Ovo, Salsinha
+(52, 107), (52, 25), (52, 22), (52, 3), (52, 19), (52, 35), (52, 72), (52, 7);
 
 -- (prato, título, descrição, ANO)
 INSERT INTO memoria (fkPrato, titulo, descricao, ano) VALUES
@@ -411,13 +421,37 @@ INSERT INTO memoria (fkPrato, titulo, descricao, ano) VALUES
  2018), -- prato 24: Frango a passarinho com batata frita
 (33, 'Minha primeira comida mexicana',
  'Foi meu pai quem me levou para comer comida mexicana pela primeira vez.',
- 2021); -- prato 33: Tacos
+ 2021), -- prato 33: Tacos
+(5, 'Na cozinha da vó',
+ 'Com uns 5 anos, eu ficava do lado da minha vó, só observando ela cozinhar. Aos poucos ela foi me ensinando, e o primeiro jeito de ajudar foi no bolo do café da tarde.',
+ 2012), -- prato 5: Bolo de chocolate com brigadeiro
+(25, 'O churrasco com o meu pai',
+ 'Foi o meu pai quem me apresentou o churrasco, a minha comida favorita desde que eu me entendo por gente.',
+ 2013), -- prato 25: Picanha
+(52, 'Páscoa com bacalhau',
+ 'Na Páscoa sempre teve bacalhau, preparado pela minha tia, com a família inteira em volta da mesa.',
+ 2015), -- prato 52: Bacalhoada
+(36, 'Meu primeiro salmão',
+ 'Com uns 10 anos, eu fiz salmão pela primeira vez, junto com a minha tia.',
+ 2017), -- prato 36: Salmão grelhado
+(23, 'Rabanada de Natal com a vó',
+ 'Com uns 12 anos, eu fazia as rabanadas de Natal junto com a minha vó.',
+ 2019), -- prato 23: Rabanada
+(44, 'Cozinhando com a minha namorada',
+ 'Desde 2023, eu e a minha namorada cozinhamos juntos e testamos pratos diferentes.',
+ 2023), -- prato 44: Yakisoba
+(51, 'Pobre Juan',
+ 'Trabalhei na cozinha do Pobre Juan, um restaurante de parrilla, fazendo de tudo: fogão, parrilla, entradas e mise en place. Lá aprendi risotos, técnicas de preparo e cortes de carne.',
+ 2026), -- prato 51: Risoto de parmesão
+(49, 'Um aniversário especial',
+ 'No meu aniversário deste ano, não consegui jantar com ninguém da minha família. Saí para comer comida japonesa com a minha namorada, e isso me marcou muito.',
+ 2026); -- prato 49: Hot roll
 
 -- Fotos dos pratos (arquivos em public/assets/imgs/imgsPratos/)
 -- Prato sem foto baixada: apague a linha dele, senão aparece imagem quebrada
 UPDATE prato SET foto = 'brigadeiro-gourmet.jpg' WHERE idPrato = 1;
 UPDATE prato SET foto = 'cookie.jpg' WHERE idPrato = 2;
-UPDATE prato SET foto = 'pave-de-amendoim.jpg' WHERE idPrato = 3;
+UPDATE prato SET foto = 'pave-de-amendoin.jpg' WHERE idPrato = 3;
 UPDATE prato SET foto = 'pao-recheado.jpg' WHERE idPrato = 4;
 UPDATE prato SET foto = 'bolo-de-chocolate-com-brigadeiro.jpg' WHERE idPrato = 5;
 UPDATE prato SET foto = 'pudim-de-leite-condensado.jpg' WHERE idPrato = 6;
@@ -465,10 +499,14 @@ UPDATE prato SET foto = 'pipoca-doce.jpg' WHERE idPrato = 47;
 UPDATE prato SET foto = 'fondue-de-chocolate.jpg' WHERE idPrato = 48;
 UPDATE prato SET foto = 'hot-roll.jpg' WHERE idPrato = 49;
 UPDATE prato SET foto = 'hamburguer.jpg' WHERE idPrato = 50;
+UPDATE prato SET foto = 'risoto.jpeg' WHERE idPrato = 51;
+UPDATE prato SET foto = 'bacalhau.jpeg' WHERE idPrato = 52;
 
 -- usuário de teste para login (senha em texto puro só para teste)
 INSERT INTO usuario (nome, email, senha, autorizado) VALUES
-('Usuário Teste', 'teste@teste.com', 'teste123', true);
+('Usuário Teste', 'teste@teste.com', 'teste123', true),
+('Nickolas', 'nickolas@gmail.com', 'Nickolas@2026', true),
+('João', 'joao@gmail.com', 'Joao@2026', false);
 
 -- Conferir
 SELECT 'categoria' AS tabela, COUNT(*) AS total FROM categoria
