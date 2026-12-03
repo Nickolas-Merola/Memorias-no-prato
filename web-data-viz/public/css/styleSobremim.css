@@ -1,74 +1,494 @@
-.foto-perfil{
+/* ===== Sobre mim ===== */
+
+/* rótulo pequeno em cima dos títulos */
+.rotulo{
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--vinho-medio);
+    margin-bottom: 10px;
+}
+
+/* palavra em itálico dentro dos títulos */
+main h1 i,
+main h2 i{
+    font-weight: 400;
+    color: var(--vinho-medio);
+}
+
+main h2{
+    font-size: 36px;
+    color: var(--vinho-escuro);
+}
+
+/* ===== 1. Apresentação (herói) ===== */
+.heroi{
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 64px;
+    align-items: center;
+    padding: 64px 40px 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.heroi h1{
+    font-size: 64px;
+    color: var(--vinho-escuro);
+    font-weight: 700;
+}
+
+.heroi blockquote{
+    margin: 28px 0 0;
+    padding-left: 24px;
+    border-left: 4px solid var(--caramelo);
+    font-family: Lora, serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--texto);
+}
+
+.numeros{
+    display: flex;
+    gap: 40px;
+    margin-top: 36px;
+}
+
+.numeros b{
+    display: block;
+    font-family: Lora, serif;
+    font-size: 42px;
+    line-height: 1;
+    color: var(--caramelo);
+}
+
+.numeros span{
+    font-size: 14px;
+    color: var(--texto-dois);
+}
+
+/* foto em moldura de polaroide, levemente girada */
+.polaroide{
+    margin: 0;
+    background-color: var(--creme-claro);
+    padding: 14px 14px 52px;
+    box-shadow: 0 20px 40px rgba(94, 26, 43, 0.18);
+    transform: rotate(3deg);
+    position: relative;
+    transition: transform 0.4s;
+}
+
+.polaroide:hover{
+    transform: rotate(0deg) scale(1.02);
+}
+
+.polaroide img{
+    display: block;
     width: 100%;
+    height: 440px;
     object-fit: cover;
-    border-radius: 10px;
-    height: 400px;
     object-position: 50% 60%;
 }
 
+.polaroide figcaption{
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    text-align: center;
+    font-family: Lora, serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--vinho-escuro);
+}
+
+/* ===== 2. História ===== */
 .historia{
     display: grid;
-    grid-template-columns: 380px 1fr;
-    gap: 48px;
-    align-items: start;
-    font-size: 17px;
-    line-height: 1.7;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-top: 56px;
+    padding-bottom: 56px;
+    border-top: 1px solid var(--bege);
 }
 
-.texto {
-    max-width: 2000px;
+.historia-texto{
+    font-size: 18px;
+    line-height: 1.75;
 }
 
-.linha ol{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 24px;
+/* letra grande no começo do primeiro parágrafo */
+.historia-texto p:first-child::first-letter{
+    float: left;
+    font-family: Lora, serif;
+    font-size: 64px;
+    line-height: 0.9;
+    padding: 6px 10px 0 0;
+    color: var(--vinho-escuro);
+}
+
+/* ===== 3. Linha da vida ===== */
+.linha-vida{
+    background-color: var(--vinho-escuro);
+    color: var(--creme);
+    padding: 72px 40px;
+}
+
+.linha-cabecalho{
+    max-width: 1180px;
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.linha-vida .rotulo{
+    color: var(--caramelo);
+}
+
+.linha-vida h2{
+    color: var(--creme);
+    font-size: 40px;
+}
+
+.linha-vida h2 i{
+    color: var(--caramelo);
+}
+
+/* título de cada parte */
+.etapa{
+    max-width: 1080px;
+    margin: 56px auto 32px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--creme);
+}
+
+.etapa span{
+    display: block;
+    font-family: Outfit, sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--caramelo);
+    margin-bottom: 6px;
+}
+
+/* trilho vertical no meio */
+.trilha{
     list-style: none;
-    padding-left: 0px;
-    margin: 0;
-    border-top: 2px solid var(--bege);
-}
-
-.linha li{
+    padding: 0;
+    margin: 0 auto;
+    max-width: 1080px;
     position: relative;
-    padding-top: 24px;
 }
 
-.linha li:before{ /*Before faz uma estilização no começo daquele componente*/
+.trilha::before{
     content: "";
     position: absolute;
-    width: 14px;
-    height: 14px;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(var(--caramelo), rgba(200, 150, 62, 0.25));
+}
+
+/* cada marco ocupa metade da largura, alternando os lados */
+.marco{
+    position: relative;
+    width: 50%;
+    padding: 0 64px 40px;
+    box-sizing: border-box;
+}
+
+.marco.esquerda{
+    text-align: right;
+}
+
+.marco.direita{
+    margin-left: 50%;
+}
+
+/* círculo com o ícone, em cima do trilho */
+.marco-icone{
+    position: absolute;
+    top: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--creme);
+    color: var(--vinho-escuro);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 7px rgba(200, 150, 62, 0.25);
+    z-index: 1;
+}
+
+.marco.esquerda .marco-icone{
+    right: -38px;
+}
+
+.marco.direita .marco-icone{
+    left: -38px;
+}
+
+.icone{
+    width: 44px;
+    height: 44px;
+}
+
+.marco-cartao{
+    background-color: rgba(250, 243, 232, 0.06);
+    border: 1px solid rgba(200, 150, 62, 0.35);
+    border-radius: 14px;
+    padding: 20px 24px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.marco-cartao:hover{
+    background-color: rgba(250, 243, 232, 0.12);
+    transform: translateY(-3px);
+}
+
+.quando{
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--caramelo);
+}
+
+.marco h3{
+    font-size: 22px;
+    color: var(--creme);
+    margin: 6px 0 8px;
+}
+
+.marco p{
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bege);
+    margin: 0;
+}
+
+.marco p + p{
+    margin-top: 10px;
+}
+
+/* Pobre Juan em destaque */
+.marco-destaque .marco-cartao{
+    background-color: var(--creme);
+    border: none;
+    border-top: 6px solid var(--caramelo);
+}
+
+.marco-destaque .marco-cartao:hover{
+    background-color: var(--creme-claro);
+}
+
+.marco-destaque h3{
+    font-size: 28px;
+    color: var(--vinho-escuro);
+}
+
+.marco-destaque p{
+    color: var(--texto-dois);
+}
+
+.marco-destaque .quando{
+    color: var(--vinho-medio);
+}
+
+.marco-destaque .marco-icone{
+    background-color: var(--caramelo);
+}
+
+.funcoes{
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.marco.esquerda .funcoes{
+    justify-content: flex-end;
+}
+
+.funcoes li{
+    font-size: 13px;
+    color: var(--vinho-escuro);
+    border: 1px solid var(--vinho-medio);
+    border-radius: 50px;
+    padding: 3px 12px;
+}
+
+/* aviso "sem celular" entre as duas partes */
+.sem-celular{
+    max-width: 760px;
+    margin: 24px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    border: 1px dashed rgba(200, 150, 62, 0.6);
+    border-radius: 14px;
+}
+
+.sem-celular .icone{
+    flex: none;
+    color: var(--caramelo);
+}
+
+.sem-celular p{
+    margin: 0;
+    font-family: Lora, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--bege);
+}
+
+/* ===== 4. Valores ===== */
+.valores{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-top: 72px;
+    padding-bottom: 72px;
+    text-align: center;
+}
+
+.valores-grade{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 36px;
+    text-align: left;
+}
+
+.valor{
+    background-color: var(--creme-claro);
+    border: 1px solid var(--bege);
+    border-top: 4px solid var(--caramelo);
+    border-radius: 14px;
+    padding: 28px 24px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.valor:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(94, 26, 43, 0.12);
+}
+
+.valor-icone{
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     background-color: var(--vinho-escuro);
-    top: -8px;
-    left: 0;
+    color: var(--creme);
+    display: grid;
+    place-items: center;
+    margin-bottom: 16px;
 }
 
-.linha li p{
-    font-size: 15px;
+.valor-icone .icone{
+    width: 32px;
+    height: 32px;
+}
+
+.valor h3{
+    color: var(--vinho-escuro);
+    margin-bottom: 8px;
+}
+
+.valor p{
     color: var(--texto-dois);
-    margin-top: 8px;
+    margin: 0;
 }
 
-h2{
-    margin-bottom: 18px;
-}
-
-.cartoes{
-    grid-template-columns: repeat(4, 1fr);
-}
-
-.cartao{
-    border-top-color: var(--caramelo);
-    color: var(--texto);
-}
-
-.cartoes p{
-    color: var(--texto-dois);
-}
-
-.suave{
+/* ===== 5. Gratidão ===== */
+.gratidao{
     background-color: var(--bege);
-    color: var(--texto);
+    padding: 64px 40px 72px;
+    text-align: center;
+}
+
+.gratidao ul{
+    list-style: none;
+    padding: 0;
+    margin: 32px auto 0;
+    max-width: 1100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+}
+
+.gratidao li{
+    background-color: var(--creme-claro);
+    border-radius: 14px;
+    padding: 18px 22px;
+    width: 220px;
+    box-shadow: 0 6px 16px rgba(94, 26, 43, 0.08);
+}
+
+.gratidao li b{
+    display: block;
+    font-family: Lora, serif;
+    font-size: 20px;
+    color: var(--vinho-escuro);
+}
+
+.gratidao li span{
+    font-size: 14px;
+    color: var(--texto-dois);
+}
+
+/* ===== Telas menores ===== */
+@media (max-width: 900px){
+    .heroi,
+    .historia{
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .polaroide{
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .valores-grade{
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* linha da vida vira uma coluna só, com o trilho na esquerda */
+    .trilha::before{
+        left: 38px;
+    }
+
+    .marco,
+    .marco.direita{
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 32px 100px;
+        text-align: left;
+    }
+
+    .marco.esquerda .marco-icone,
+    .marco.direita .marco-icone{
+        left: 0;
+        right: auto;
+    }
+
+    .marco.esquerda .funcoes{
+        justify-content: flex-start;
+    }
 }
