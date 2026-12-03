@@ -2,9 +2,9 @@
 
 # 🍽️ Memória no Prato
 
-**Os pratos da minha vida, as pessoas que cozinharam comigo e as histórias que cada um carrega.**
+**Os pratos da minha vida, as pessoas ligadas a eles e as histórias que cada um carrega.**
 
-Portfólio pessoal de gastronomia com banco de dados, API e dashboard.
+Portfólio pessoal de gastronomia com site, API, banco de dados e dashboard.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -13,9 +13,13 @@ Portfólio pessoal de gastronomia com banco de dados, API e dashboard.
 ![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![Linux](https://img.shields.io/badge/VM_Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+
+| 🍲 52 pratos | 👥 6 pessoas | 🥕 110 ingredientes | 📜 19 memórias |
+|:---:|:---:|:---:|:---:|
 
 Projeto individual da disciplina **Pesquisa e Inovação**<br>
-Análise e Desenvolvimento de Sistemas · **São Paulo Tech School**
+Análise e Desenvolvimento de Sistemas · **São Paulo Tech School** · 2026
 
 </div>
 
@@ -25,13 +29,13 @@ Análise e Desenvolvimento de Sistemas · **São Paulo Tech School**
 
 - [Sobre o projeto](#-sobre-o-projeto)
 - [Funcionalidades](#-funcionalidades)
-- [Páginas do site](#-páginas-do-site)
-- [Controle de acesso](#-controle-de-acesso)
-- [Arquitetura](#-arquitetura)
-- [Banco de dados](#-banco-de-dados)
+- [Páginas do site](#️-páginas-do-site)
+- [Níveis de acesso](#-níveis-de-acesso)
+- [Arquitetura](#️-arquitetura)
+- [Banco de dados](#️-banco-de-dados)
 - [API](#-api)
 - [Dashboard](#-dashboard)
-- [Tecnologias](#-tecnologias)
+- [Tecnologias](#️-tecnologias)
 - [Estrutura de pastas](#-estrutura-de-pastas)
 - [Como executar](#-como-executar)
 - [Decisões do projeto](#-decisões-do-projeto)
@@ -42,11 +46,15 @@ Análise e Desenvolvimento de Sistemas · **São Paulo Tech School**
 
 ## 📖 Sobre o projeto
 
-A comida está ligada às pessoas, aos lugares e aos momentos que importam para mim, e essas lembranças costumam ficar espalhadas em fotos, conversas e na memória. O **Memória no Prato** reúne tudo em um só lugar: os pratos que fazem parte da minha vida, as pessoas ligadas a eles e as histórias que carregam.
+A minha relação com a gastronomia começou aos 5 anos, observando a minha avó na cozinha. Desde então, a comida sempre esteve ligada às pessoas e aos momentos que importam para mim: o churrasco com o meu pai, a Páscoa com bacalhau, as rabanadas de Natal e, mais tarde, a cozinha de um restaurante de parrilla.
 
-O projeto junta duas coisas que eu amo, a gastronomia e a minha família, e conta quem eu sou e como a gastronomia entrou na minha vida.
+O **Memória no Prato** reúne essas lembranças em um só lugar. Pedi para a minha família me contar os pratos e as histórias de cada fase da minha vida e transformei esses relatos em dados: pratos, ingredientes, pessoas e memórias, guardados em um banco de dados e mostrados em um site.
 
 > 💬 *O dashboard responde quatro perguntas: **o que** eu cozinho, **com o quê**, **com quem** e **desde quando**.*
+
+### 🌍 ODS 11 · Meta 11.4
+
+O projeto se relaciona com o **ODS 11 (Cidades e Comunidades Sustentáveis)**, na meta **11.4**: proteger e salvaguardar o patrimônio cultural. Receitas e histórias de família fazem parte do patrimônio cultural imaterial e se perdem quando ninguém as registra.
 
 ---
 
@@ -54,13 +62,18 @@ O projeto junta duas coisas que eu amo, a gastronomia e a minha família, e cont
 
 | | Funcionalidade | Descrição |
 |---|---|---|
-| 🍲 | **Pratos** | Cartões com categoria, origem, dificuldade, tempo de preparo e nota em estrelas, vindos do banco |
-| 👵 | **Pessoas** | Quem cozinhou comigo, por apelido e relação |
-| 📜 | **Memórias** | As histórias de cada prato, em ordem cronológica |
+| 🍲 | **Pratos** | Cartões com foto, categoria, origem, dificuldade, tempo de preparo, nota em estrelas e ingredientes |
+| 👵 | **Pessoas** | As pessoas ligadas aos pratos, por apelido, relação e foto |
+| 📜 | **Memórias** | A história de cada prato, com o ano em que aconteceu |
+| 🧭 | **Sobre mim** | A minha linha da vida em duas partes, *À mesa com a família* e *Da mesa para o fogão*, com um ícone para cada marco |
 | 📊 | **Dashboard** | 4 indicadores e 4 gráficos em Chart.js, calculados direto do banco |
-| 🧭 | **Sobre mim** | Minha trajetória na cozinha, em uma linha do tempo |
 | 🔐 | **Cadastro e login** | Criação de conta com validação de senha forte e login com sessão |
-| ✍️ | **Cadastro de pratos e pessoas** | Só para usuários autorizados, com a autorização conferida no servidor |
+| ✍️ | **Cadastros do autorizado** | Pratos (com escolha dos ingredientes), pessoas e ingredientes, com a autorização conferida no servidor |
+
+<!-- Para mostrar as telas, salve os prints em uma pasta "docs/" e descomente:
+<img src="docs/pratos.png" alt="Página de pratos" width="800">
+<img src="docs/dashboard.png" alt="Dashboard" width="800">
+-->
 
 ---
 
@@ -68,114 +81,119 @@ O projeto junta duas coisas que eu amo, a gastronomia e a minha família, e cont
 
 | Página | Arquivo | Acesso |
 |---|---|---|
-| Início | `index.html` | Público |
-| Sobre mim | `sobremim.html` | Público |
-| Pratos | `pratos.html` | Público |
-| Pessoas | `pessoas.html` | Público |
-| Memórias | `memorias.html` | Público |
-| Dashboard | `dashboard.html` | Público |
-| Entrar | `entrar.html` | Público |
-| Cadastro | `cadastro.html` | Público |
-| Início do autorizado | `indexlogin.html` | Só autorizados |
-| Cadastrar prato | `cadastroPratos.html` | Só autorizados |
-| Cadastrar pessoa | `cadastroPessoas.html` | Só autorizados |
-
-<!-- Para mostrar as telas, salve os prints em uma pasta "docs/" e descomente:
-<img src="docs/dashboard.png" alt="Dashboard" width="800">
--->
+| Início | `index.html` | 🌐 Todos |
+| Sobre mim | `sobremim.html` | 🌐 Todos |
+| Pratos | `pratos.html` | 🌐 Todos |
+| Pessoas | `pessoas.html` | 🌐 Todos |
+| Memórias | `memorias.html` | 🌐 Todos |
+| Entrar / Cadastro | `entrar.html` / `cadastro.html` | 🌐 Todos |
+| Dashboard | `dashboard.html` | 🔑 Logados |
+| Cadastrar prato | `cadastroPratos.html` | ⭐ Autorizados |
+| Cadastrar pessoa | `cadastroPessoas.html` | ⭐ Autorizados |
+| Cadastrar ingrediente | `cadastroIngrediente.html` | ⭐ Autorizados |
 
 ---
 
-## 🔐 Controle de acesso
+## 🔐 Níveis de acesso
 
-Qualquer pessoa navega pelo site. Só usuários **autorizados** cadastram pratos e pessoas.
+O site tem **três níveis**:
+
+| Nível | Quem é | O que pode fazer |
+|---|---|---|
+| 🌐 **Visitante** | Qualquer pessoa, sem login | Navegar por início, sobre mim, pratos, pessoas e memórias |
+| 🔑 **Logado** | Quem criou uma conta e entrou | Tudo do visitante + o dashboard |
+| ⭐ **Autorizado** | Usuário com `autorizado = 1` no banco | Tudo do logado + cadastrar pratos, pessoas e ingredientes |
 
 ```mermaid
 flowchart LR
     A([Visitante]) --> B[Navega pelo site]
     A --> C[Faz login]
     C --> D{autorizado = 1?}
-    D -- Sim --> E[indexlogin.html<br>cadastra pratos e pessoas]
-    D -- Não --> F[dashboard.html]
+    D -- Sim --> E[Início com os links<br>de cadastro no menu]
+    D -- Não --> F[Dashboard]
 ```
 
-- A autorização é dada direto no banco: `UPDATE usuario SET autorizado = TRUE WHERE email = '...';`
-- O front guarda a sessão no `sessionStorage`, mas **o back-end confere a autorização no banco a cada cadastro**, porque o `sessionStorage` pode ser alterado por quem usa o navegador. Quem não é autorizado recebe **403**.
+- O front guarda a sessão no `sessionStorage` e usa ela para mostrar o dashboard, o botão Sair e os links de cadastro.
+- Como o `sessionStorage` pode ser alterado no navegador, **o back-end confere no banco se o usuário é autorizado antes de cada cadastro**. Quem não é autorizado recebe **403**.
+- Quem tenta abrir uma página restrita sem permissão é redirecionado para o login (dashboard) ou para o início (cadastros).
 
 ---
 
 ## 🏗️ Arquitetura
 
-O projeto usa o template **web-data-viz** da SPTech, com o padrão **rotas → controllers → models**.
+O projeto usa o template **web-data-viz** da SPTech, com o padrão **rotas → controllers → models**. A API e o banco de dados rodam juntos em uma **máquina virtual Linux**.
 
 ```mermaid
 flowchart LR
     subgraph Navegador
         H[HTML + CSS] --> J[JavaScript<br>fetch]
     end
-    subgraph Servidor["Servidor Node.js + Express"]
+    subgraph VM["Máquina virtual Linux"]
         R[routes] --> C[controllers<br>validação e status HTTP] --> M[models<br>instruções SQL]
+        M -- SQL com ? --> DB[(MySQL<br>banco memorias)]
+        DB -- resultado --> M
     end
     J -- requisição HTTP --> R
-    M -- SQL com ? --> DB[(MySQL<br>banco memorias)]
-    DB -- resultado --> M
     C -- JSON --> J
 ```
 
 | Camada | O que faz | Exemplo |
 |---|---|---|
-| **routes** | Liga a URL à função certa | `GET /memorias/listar` |
-| **controllers** | Valida os dados e escolhe o status da resposta (200, 400, 403, 409, 500) | `memoriasController.listar` |
-| **models** | Monta e executa o SQL | `SELECT ... FROM memoria JOIN prato ...` |
+| **routes** | Liga a URL à função certa | `GET /pratos/listar` |
+| **controllers** | Valida os dados, confere a autorização e escolhe o status da resposta | `pratosController.cadastrar` |
+| **models** | Monta e executa o SQL | `SELECT ... FROM prato JOIN categoria ...` |
 | **config.js** | Abre a conexão e roda o SQL com parâmetros | `database.executar(instrucao, parametros)` |
 
 ---
 
 ## 🗄️ Banco de dados
 
-Banco **MySQL** chamado `memorias`, com 8 tabelas. O script completo (tabelas e dados de teste) está em [`Banco de dados/banco.sql`](Banco%20de%20dados/banco.sql), e o DER do MySQL Workbench está em [`Banco de dados/DER.mwb`](Banco%20de%20dados/DER.mwb).
+Banco **MySQL** chamado `memorias`, com **8 tabelas**. O script completo (tabelas e dados) está em [`Banco de dados/banco.sql`](Banco%20de%20dados/banco.sql), e o DER do MySQL Workbench em [`Banco de dados/DER.mwb`](Banco%20de%20dados/DER.mwb).
+
+Os dados vêm de **relatos reais da minha família**. Quando um prato veio sem receita, os ingredientes foram completados com receitas tradicionais.
 
 ```mermaid
 erDiagram
     categoria ||--o{ prato : classifica
     origem ||--o{ prato : "vem de"
-    pessoa |o--o{ prato : "cozinhou comigo"
+    pessoa |o--o{ prato : "ligada a"
     prato ||--o{ prato_ingrediente : leva
     ingrediente ||--o{ prato_ingrediente : "aparece em"
     prato ||--o{ memoria : guarda
 
     categoria {
         int idCategoria PK
-        varchar nome
+        varchar nome UK
     }
     origem {
         int idOrigem PK
-        varchar nome
+        varchar nome UK
     }
     pessoa {
         int idPessoa PK
         varchar Apelido
         varchar relacao
+        varchar foto
     }
     prato {
         int idPrato PK
-        varchar nome
+        varchar nome UK
         int fkCategoria FK
         int fkOrigem FK
         int fkPessoa FK
         int dificuldade
         int tempoPreparo
         int notaPessoal
+        varchar foto
     }
     ingrediente {
         int idIngrediente PK
-        varchar nome
+        varchar nome UK
         varchar tipo
     }
     prato_ingrediente {
         int fkPrato PK, FK
         int fkIngrediente PK, FK
-        int quantidade
     }
     memoria {
         int idMemoria PK
@@ -187,7 +205,7 @@ erDiagram
     usuario {
         int idUsuario PK
         varchar nome
-        varchar email
+        varchar email UK
         varchar senha
         boolean autorizado
     }
@@ -195,13 +213,17 @@ erDiagram
 
 | Tabela | Guarda |
 |---|---|
-| `categoria` | Tipos de comida (massas, churrasco, doces...) |
+| `categoria` | Tipos de comida (churrasco, doces, massas...) |
 | `origem` | De onde o prato vem |
-| `pessoa` | Quem cozinhou comigo, só por apelido e relação |
-| `prato` | O prato, com dificuldade e nota de 1 a 5 (garantidas por `CHECK`) |
+| `pessoa` | As pessoas ligadas aos pratos, só por apelido e relação, e o nome do arquivo da foto |
+| `prato` | O prato, com dificuldade e nota de 1 a 5 (garantidas por `CHECK`) e o nome do arquivo da foto |
 | `ingrediente` e `prato_ingrediente` | Quais ingredientes cada prato leva (N:N) |
 | `memoria` | A história ligada a cada prato, com o ano em que aconteceu |
 | `usuario` | Contas de login e a coluna `autorizado` |
+
+**Regras no próprio banco:** nomes de prato, ingrediente, categoria e origem e o e-mail do usuário são `UNIQUE` (sem duplicados); dificuldade e nota só aceitam de 1 a 5 (`CHECK`); o e-mail precisa ter `@`.
+
+**Fotos:** o banco guarda só o nome do arquivo. As fotos dos pratos ficam em `public/assets/imgs/imgsPratos/`. Quando a coluna está vazia (`NULL`), o cartão do prato mostra um fundo padrão e o da pessoa mostra a inicial do apelido.
 
 ---
 
@@ -211,12 +233,16 @@ Todas as rotas respondem em JSON.
 
 | Método | Rota | O que faz |
 |---|---|---|
-| `GET` | `/pratos/listar` | Lista os pratos com categoria e origem |
-| `GET` | `/pratos/categorias` | Lista as categorias (para o `<select>` do cadastro) |
-| `GET` | `/pratos/origens` | Lista as origens (para o `<select>` do cadastro) |
-| `POST` | `/pratos/cadastrar` | Cadastra um prato (**só autorizados**) |
+| `GET` | `/pratos/listar` | Lista os pratos com categoria, origem, nota e foto |
+| `GET` | `/pratos/ingredientes` | Lista os ingredientes de cada prato |
+| `GET` | `/pratos/todosIngredientes` | Lista todos os ingredientes (checkboxes do cadastro) |
+| `GET` | `/pratos/categorias` | Lista as categorias (`<select>` do cadastro) |
+| `GET` | `/pratos/origens` | Lista as origens (`<select>` do cadastro) |
+| `POST` | `/pratos/cadastrar` | Cadastra um prato com os ingredientes escolhidos ⭐ |
 | `GET` | `/pessoas/listar` | Lista as pessoas |
-| `POST` | `/pessoas/cadastrar` | Cadastra uma pessoa (**só autorizados**) |
+| `POST` | `/pessoas/cadastrar` | Cadastra uma pessoa ⭐ |
+| `GET` | `/ingredientes/listarTipos` | Lista os tipos de ingrediente |
+| `POST` | `/ingredientes/cadastrar` | Cadastra um ingrediente ⭐ |
 | `GET` | `/memorias/listar` | Lista as memórias, da mais antiga à mais recente |
 | `POST` | `/usuarios/cadastrar` | Cria uma conta |
 | `POST` | `/usuarios/autenticar` | Faz o login (devolve id, nome, e-mail e autorização, nunca a senha) |
@@ -226,9 +252,13 @@ Todas as rotas respondem em JSON.
 | `GET` | `/dashboard/memoriasPessoas` | Memórias por pessoa |
 | `GET` | `/dashboard/memorias` | Memórias por ano |
 
+⭐ = só usuários autorizados (conferido no banco a cada requisição).
+
 ---
 
 ## 📊 Dashboard
+
+Disponível para usuários **logados**.
 
 **Indicadores (KPIs)**
 
@@ -237,16 +267,16 @@ Todas as rotas respondem em JSON.
 | 🍽️ Pratos cadastrados | Quantos pratos fazem parte da minha história |
 | ⭐ Nota média | A média das minhas notas, de 1 a 5 |
 | 📜 Memórias | Quantas memórias estão registradas |
-| 👥 Pessoas | Quantas pessoas cozinharam comigo |
+| 👥 Pessoas | Quantas pessoas estão no projeto |
 
 **Gráficos (Chart.js)**
 
 | Gráfico | Tipo | Pergunta que responde |
 |---|---|---|
 | Pratos por categoria | Barras deitadas | **O que** eu cozinho? |
-| Ingredientes mais usados | Barras deitadas (top 8, sem temperos e óleo) | **Com o quê** eu cozinho? |
+| Ingredientes mais usados | Barras deitadas (top 8, sem temperos e gorduras) | **Com o quê** eu cozinho? |
 | Quem está nas minhas memórias | Barras em pé | **Com quem** eu cozinho? |
-| Minha trajetória em memórias | Linha em degraus, com o total acumulado por ano | **Desde quando** eu cozinho? |
+| Minha trajetória em memórias | Linha, com o total acumulado por ano | **Desde quando** eu cozinho? |
 
 ---
 
@@ -256,11 +286,13 @@ Todas as rotas respondem em JSON.
 |---|---|
 | Front-end | HTML, CSS e JavaScript puro |
 | Back-end | Node.js com Express (template web-data-viz da SPTech) |
-| Banco de dados | MySQL, em uma máquina virtual Linux |
+| Banco de dados | MySQL |
+| Ambiente | Máquina virtual Linux (API + banco) |
 | Gráficos | Chart.js |
 | Fontes | Lora e Outfit (Google Fonts) |
 | Planejamento | Trello |
 | Versionamento | Git e GitHub |
+| Apoio de IA | Claude, com o uso registrado no Diário de Prompts |
 
 ---
 
@@ -269,7 +301,7 @@ Todas as rotas respondem em JSON.
 ```
 Memorias-no-prato/
 ├── Banco de dados/
-│   ├── banco.sql            # tabelas + dados de teste
+│   ├── banco.sql            # tabelas + dados reais
 │   └── DER.mwb              # diagrama do banco (MySQL Workbench)
 └── web-data-viz/
     ├── app.js               # sobe o servidor e registra as rotas
@@ -279,7 +311,10 @@ Memorias-no-prato/
     │   ├── *.html           # as páginas do site
     │   ├── css/             # um CSS geral + um por página
     │   ├── js/              # um JS por página + sessao.js
-    │   └── assets/          # favicon e imagens
+    │   └── assets/
+    │       └── imgs/
+    │           ├── imgsPratos/    # fotos dos pratos
+    │           └── imgsFamilia/   # fotos das pessoas (fora do Git)
     └── src/
         ├── routes/          # URLs da API
         ├── controllers/     # validações e respostas
@@ -307,7 +342,7 @@ cd Memorias-no-prato
 
 ### 2. Crie o banco de dados
 
-Rode o script `Banco de dados/banco.sql` no MySQL. Ele cria o banco `memorias`, as tabelas e os dados de teste.
+Rode o script `Banco de dados/banco.sql` no MySQL. Ele cria o banco `memorias`, as tabelas e os dados.
 
 ```bash
 mysql -u root -p < "Banco de dados/banco.sql"
@@ -336,7 +371,7 @@ Acesse **http://localhost:3333** 🎉
 
 ### 5. Entre como usuário autorizado
 
-O banco de teste já tem um usuário **autorizado**: `teste@teste.com`, senha `teste123`. Com ele, dá para cadastrar pratos e pessoas.
+O banco já tem um usuário **autorizado**: `teste@teste.com`, senha `teste123`. Com ele, dá para cadastrar pratos, pessoas e ingredientes.
 
 Uma conta criada pela página de cadastro começa **sem** autorização. Para liberar, rode no MySQL:
 
@@ -352,6 +387,7 @@ UPDATE usuario SET autorizado = TRUE WHERE email = 'email@da.conta';
 | `Access denied for user` | Usuário ou senha do MySQL errados no `.env.dev` |
 | `Unknown database 'memorias'` | O `banco.sql` ainda não foi executado |
 | `Cannot find module` | Faltou rodar `npm install` |
+| Pessoas aparecem só com a inicial | Normal: as fotos das pessoas não vão para o GitHub |
 
 ---
 
@@ -360,27 +396,31 @@ UPDATE usuario SET autorizado = TRUE WHERE email = 'email@da.conta';
 - **SQL sempre com parâmetros (`?`)**: os valores vão separados da instrução, o que protege contra SQL Injection.
 - **Autorização conferida no servidor**: o front pode ser alterado, então o back-end consulta o banco antes de cada cadastro.
 - **Validação nas duas pontas**: o JavaScript da página avisa o usuário na hora, e o controller valida de novo antes de gravar.
+- **Sem duplicados**: pratos, ingredientes e e-mails são `UNIQUE` no banco. Pessoas podem repetir apelido (podem existir duas "Tia").
 - **Senha forte no cadastro**: mínimo de 8 caracteres, com maiúscula, minúscula, número e caractere especial.
 - **Senha sem criptografia, por escopo**: em um sistema real, a senha seria guardada com hash (por exemplo, bcrypt).
-- **Privacidade**: este repositório é público, então as pessoas aparecem só por apelido e relação, sem dados pessoais de terceiros.
+- **Privacidade**: este repositório é público, então as pessoas aparecem só por apelido e relação, e as fotos delas ficam fora do Git (pasta `imgsFamilia` no `.gitignore`).
 
 ---
 
 ## 🔭 Próximos passos
 
-- [ ] Fotos dos pratos nos cartões
-- [ ] Mostrar os ingredientes de cada prato
+- [x] Fotos dos pratos e das pessoas nos cartões
+- [x] Ingredientes de cada prato, com escolha no cadastro
+- [x] Cadastro de ingredientes
+- [x] Três níveis de acesso
 - [ ] Cadastro de memórias pelo site
+- [ ] Página de cada prato, com as memórias dele
 - [ ] Senhas com hash
 
 ---
 
 ## 👨‍🍳 Autor
 
+<div align="center">
+
 **Nickolas Merola da Silva**<br>
 Análise e Desenvolvimento de Sistemas · São Paulo Tech School
-
-<div align="center">
 
 *Feito com carinho, e muita dedicação!* 🍲
 
