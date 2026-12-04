@@ -403,15 +403,9 @@ UPDATE usuario SET autorizado = TRUE WHERE email = 'email@da.conta';
 
 ---
 
-## 🔭 Próximos passos
+## 📄 Créditos e licença
 
-- [x] Fotos dos pratos e das pessoas nos cartões
-- [x] Ingredientes de cada prato, com escolha no cadastro
-- [x] Cadastro de ingredientes
-- [x] Três níveis de acesso
-- [ ] Cadastro de memórias pelo site
-- [ ] Página de cada prato, com as memórias dele
-- [ ] Senhas com hash
+A API deste projeto foi construída a partir do template [web-data-viz](https://github.com/BandTec/web-data-viz), da São Paulo Tech School, distribuído sob a licença MIT. O aviso de licença original está em [`web-data-viz/LICENSE`](web-data-viz/LICENSE).
 
 ---
 
