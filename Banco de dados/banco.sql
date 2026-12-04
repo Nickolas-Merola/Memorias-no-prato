@@ -109,7 +109,7 @@ INSERT INTO pessoa (Apelido, relacao, foto) VALUES
 ('Mãe', 'Mãe', 'mae.jpeg'), -- 2
 ('Pai', 'Pai', 'pai.jpeg'), -- 3
 ('Tia', 'Tia', 'tia.jpeg'), -- 4
-('Sogra', 'Sogra', NULL), -- 5
+('Sogra', 'Sogra', 'sogra.jpeg'), -- 5
 ('Namorada', 'Namorada', 'namorada.jpeg'); -- 6
 
 -- temperos e gorduras ficam fora do gráfico
@@ -245,11 +245,11 @@ INSERT INTO prato (nome, fkCategoria, fkOrigem, fkPessoa, dificuldade, tempoPrep
 ('Guacamole', 12, 10, 2, 1, 15, 4), -- 16 | Acompanhamentos | México | Mãe
 ('Pizza barquinha', 5, 1, 2, 3, 90, 4), -- 17 | Lanches | Brasil | Mãe
 ('Sushi', 10, 12, 2, 4, 90, 5), -- 18 | Peixes e frutos do mar | Japão | Mãe
-('Frango à milanesa com arroz e batata frita', 2, 1, 2, 3, 60, 5), -- 19 | Prato do dia | Brasil | Mãe
+('Frango à milanesa com arroz e batata frita', 2, 1, 1, 3, 60, 5), -- 19 | Prato do dia | Brasil | Mãe
 ('Esfiha de carne', 11, 14, 2, 3, 120, 3), -- 20 | Pães e salgados | Líbano | Mãe
 ('Esfiha de queijo', 11, 14, 2, 3, 120, 5), -- 21 | Pães e salgados | Líbano | Mãe
 ('Kibe frito', 11, 14, 2, 3, 90, 3), -- 22 | Pães e salgados | Líbano | Mãe
-('Rabanada', 4, 5, 2, 1, 30, 5), -- 23 | Doces | Portugal | Mãe
+('Rabanada', 4, 5, 1, 1, 30, 5), -- 23 | Doces | Portugal | Mãe
 ('Frango a passarinho com batata frita', 9, 1, 2, 2, 50, 5), -- 24 | Aves | Brasil | Mãe
 ('Picanha', 1, 1, 3, 2, 60, 5), -- 25 | Churrasco | Brasil | Pai
 ('Fraldinha', 1, 1, 3, 2, 60, 5), -- 26 | Churrasco | Brasil | Pai
@@ -458,14 +458,14 @@ UPDATE prato SET foto = 'pudim-de-leite-condensado.jpg' WHERE idPrato = 6;
 UPDATE prato SET foto = 'mousse-de-maracuja.jpg' WHERE idPrato = 7;
 UPDATE prato SET foto = 'mousse-de-limao.jpg' WHERE idPrato = 8;
 UPDATE prato SET foto = 'brownie.jpg' WHERE idPrato = 9;
-UPDATE prato SET foto = 'pastel-de-queijo.jpg' WHERE idPrato = 10;
+UPDATE prato SET foto = 'pastel.jpeg' WHERE idPrato = 10;
 UPDATE prato SET foto = 'coxinha-de-frango.jpg' WHERE idPrato = 11;
 UPDATE prato SET foto = 'lasanha-de-carne.jpg' WHERE idPrato = 12;
 UPDATE prato SET foto = 'bolinho-de-chuva.jpg' WHERE idPrato = 13;
 UPDATE prato SET foto = 'batata-recheada.jpg' WHERE idPrato = 14;
 UPDATE prato SET foto = 'chili-mexicano-com-doritos.jpg' WHERE idPrato = 15;
 UPDATE prato SET foto = 'guacamole.jpg' WHERE idPrato = 16;
-UPDATE prato SET foto = 'pizza-barquinha.jpg' WHERE idPrato = 17;
+UPDATE prato SET foto = 'barca.jpeg' WHERE idPrato = 17;
 UPDATE prato SET foto = 'sushi.jpg' WHERE idPrato = 18;
 UPDATE prato SET foto = 'frango-a-milanesa-com-arroz-e-batata-frita.jpg' WHERE idPrato = 19;
 UPDATE prato SET foto = 'esfiha-de-carne.jpg' WHERE idPrato = 20;
